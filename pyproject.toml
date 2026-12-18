@@ -1,0 +1,29 @@
+[project]
+name = "procuresync"
+version = "1.0.0"
+description = "Supplier payment-terms evidence service (Synq AI FDE exercise)"
+requires-python = ">=3.11"
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP"]
+
+[tool.ruff.lint.flake8-bugbear]
+# FastAPI's dependency-injection idiom: Depends(...) as a parameter default.
+extend-immutable-calls = ["fastapi.Depends"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+filterwarnings = [
+    # Starlette recommends httpx2 for TestClient; this project pins httpx deliberately.
+    "ignore:Using `httpx` with `starlette.testclient`",
+]
+markers = [
+    "unit: pure Python tests, no database",
+    "integration: tests against a real PostgreSQL database",
+    "concurrency: real concurrent transactions against PostgreSQL",
+]

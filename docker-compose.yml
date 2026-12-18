@@ -1,0 +1,42 @@
+# Local development stack: PostgreSQL + the FastAPI app.
+#   python scripts/generate_tokens.py     # creates .env (git-ignored)
+#   docker compose up -d --build
+services:
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: procuresync
+      POSTGRES_PASSWORD: procuresync   # local-only throwaway credential
+      POSTGRES_DB: procuresync
+    ports:
+      - "5433:5432"                    # 5433 on the host avoids clashing with a local Postgres
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./scripts/create_test_db.sql:/docker-entrypoint-initdb.d/create_test_db.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U procuresync -d procuresync"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+
+  app:
+    build: .
+    env_file: .env
+    environment:
+      # Inside the compose network the database host is "db", not localhost.
+      DATABASE_URL: postgresql://procuresync:procuresync@db:5432/procuresync
+      MIGRATION_DATABASE_URL: postgresql://procuresync:procuresync@db:5432/procuresync
+      RUN_MIGRATIONS: "1"
+    ports:
+      - "8000:8000"
+    depends_on:
+      db:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request,sys; sys.exit(0 if urllib.request.urlopen('http://localhost:8000/ready').status == 200 else 1)"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+volumes:
+  pgdata:

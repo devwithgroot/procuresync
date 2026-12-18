@@ -1,0 +1,5 @@
+ events | revisions | current_documents | withdrawn_markers 
+--------+-----------+-------------------+-------------------
+     10 |         9 |                 6 |                 1
+(1 row)
+

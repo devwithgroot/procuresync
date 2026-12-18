@@ -1,0 +1,16 @@
+replaying events.jsonl against http://localhost:8000
+ #  feed        event_id document  rev  result
+ 1  alder_feed  evt-001  terms-01    1  retry
+ 2  birch_feed  evt-001  terms-01    1  retry
+ 3  alder_feed  evt-002  terms-01    3  retry
+ 4  alder_feed  evt-003  terms-01    2  retry
+ 5  alder_feed  evt-002  terms-01    3  retry
+ 6  alder_feed  evt-004  terms-01    2  retry
+ 7  alder_feed  evt-005  terms-02    1  retry
+ 8  alder_feed  evt-006  terms-03    4  retry
+ 9  alder_feed  evt-007  terms-03    3  retry
+10  alder_feed  evt-008  terms-04    1  retry
+11  alder_feed  evt-009  terms-05    2  retry
+12  alder_feed  evt-010  terms-01    2  HTTP 409 (revision_conflict)
+summary: HTTP 409=1, retry=11
+CHECK PASSED: all 12 responses match the expected already-ingested (re-run) results

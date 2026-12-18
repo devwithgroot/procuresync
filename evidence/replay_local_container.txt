@@ -1,0 +1,16 @@
+replaying events.jsonl against http://localhost:8000
+ #  feed        event_id document  rev  result
+ 1  alder_feed  evt-001  terms-01    1  applied
+ 2  birch_feed  evt-001  terms-01    1  applied
+ 3  alder_feed  evt-002  terms-01    3  applied
+ 4  alder_feed  evt-003  terms-01    2  stale
+ 5  alder_feed  evt-002  terms-01    3  retry
+ 6  alder_feed  evt-004  terms-01    2  duplicate_revision
+ 7  alder_feed  evt-005  terms-02    1  applied
+ 8  alder_feed  evt-006  terms-03    4  applied
+ 9  alder_feed  evt-007  terms-03    3  stale
+10  alder_feed  evt-008  terms-04    1  applied
+11  alder_feed  evt-009  terms-05    2  applied
+12  alder_feed  evt-010  terms-01    2  HTTP 409 (revision_conflict)
+summary: HTTP 409=1, applied=7, duplicate_revision=1, retry=1, stale=2
+CHECK PASSED: all 12 responses match the expected fresh-database results

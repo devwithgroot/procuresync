@@ -1,0 +1,32 @@
+# Render Blueprint: one Docker web service. Secrets are declared with sync: false,
+# so Render asks for their values in the dashboard; they never live in this repo.
+services:
+  - type: web
+    name: procuresync
+    runtime: docker
+    plan: free
+    healthCheckPath: /ready
+    autoDeploy: false          # deploy deliberately, after CI is green
+    envVars:
+      - key: DATABASE_URL      # Neon POOLED connection string (host contains -pooler)
+        sync: false
+      - key: MIGRATION_DATABASE_URL   # Neon DIRECT connection string
+        sync: false
+      - key: RUN_MIGRATIONS
+        value: "0"             # migrations are run as an explicit, rehearsed step
+      - key: DB_POOL_MAX_SIZE
+        value: "5"
+      - key: LOG_LEVEL
+        value: INFO
+      - key: TOKEN_ALDER_FEED
+        sync: false
+      - key: TOKEN_BIRCH_FEED
+        sync: false
+      - key: TOKEN_ALDER_OPERATIONS
+        sync: false
+      - key: TOKEN_ALDER_FINANCE
+        sync: false
+      - key: TOKEN_BIRCH_OPERATIONS
+        sync: false
+      - key: TOKEN_BIRCH_FINANCE
+        sync: false

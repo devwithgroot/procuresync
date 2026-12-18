@@ -1,0 +1,33 @@
+### Step A: build a pilot-like database at schema 001 with fixture data
+== migration status before
+   pending  001_initial_schema.sql
+   pending  002_events_document_index.sql
+== data fingerprint before
+   events               rows=0    md5=absent
+   document_revisions   rows=0    md5=absent
+   current_documents    rows=0    md5=absent
+applied migration 001_initial_schema.sql
+== newly applied: ['001']
+seeded fixture through the ingestion service
+== data fingerprint after
+   events               rows=10   md5=2720855e23003bc63ab245956f17967c
+   document_revisions   rows=9    md5=66be3dbfbfd38fb0904d5126565bdf5d
+   current_documents    rows=6    md5=ada4dfb9d369638924817f74737ac41a
+== schema version now 001
+
+### Step B: rehearse pending migration(s) against it
+== migration status before
+   applied  001_initial_schema.sql
+   pending  002_events_document_index.sql
+== data fingerprint before
+   events               rows=10   md5=2720855e23003bc63ab245956f17967c
+   document_revisions   rows=9    md5=66be3dbfbfd38fb0904d5126565bdf5d
+   current_documents    rows=6    md5=ada4dfb9d369638924817f74737ac41a
+applied migration 002_events_document_index.sql
+== newly applied: ['002']
+== data fingerprint after
+   events               rows=10   md5=2720855e23003bc63ab245956f17967c
+   document_revisions   rows=9    md5=66be3dbfbfd38fb0904d5126565bdf5d
+   current_documents    rows=6    md5=ada4dfb9d369638924817f74737ac41a
+== schema version now 002
+REHEARSAL PASSED: all existing records are unchanged

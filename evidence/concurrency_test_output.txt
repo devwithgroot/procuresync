@@ -1,0 +1,53 @@
+============================= test session starts =============================
+platform win32 -- Python 3.11.9, pytest-9.2.0, pluggy-1.7.0 -- <repo>\.venv\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: <repo>
+configfile: pyproject.toml
+testpaths: tests
+plugins: anyio-4.16.0
+collecting ... collected 110 items / 104 deselected / 6 selected
+
+tests/test_concurrency.py::test_concurrent_different_revisions_highest_wins 
+[different revisions] round 0: r1=stale, r2=stale, r3=stale, r4=stale, r5=stale, r6=stale, r7=stale, r8=applied
+   final current revision = 8
+
+[different revisions] round 1: r1=stale, r2=stale, r3=applied, r4=stale, r5=stale, r6=stale, r7=stale, r8=applied
+   final current revision = 8
+
+[different revisions] round 2: r1=stale, r2=stale, r3=stale, r4=stale, r5=stale, r6=applied, r7=stale, r8=applied
+   final current revision = 8
+
+[different revisions] round 3: r1=applied, r2=stale, r3=stale, r4=stale, r5=stale, r6=stale, r7=applied, r8=applied
+   final current revision = 8
+
+[different revisions] round 4: r1=stale, r2=stale, r3=stale, r4=applied, r5=stale, r6=stale, r7=stale, r8=applied
+   final current revision = 8
+PASSED
+tests/test_concurrency.py::test_concurrent_identical_event_one_applied_rest_retry 
+[same event_id + payload] round 0: ['applied', 'retry', 'retry', 'retry', 'retry', 'retry', 'retry', 'retry']
+
+[same event_id + payload] round 1: ['applied', 'retry', 'retry', 'retry', 'retry', 'retry', 'retry', 'retry']
+
+[same event_id + payload] round 2: ['applied', 'retry', 'retry', 'retry', 'retry', 'retry', 'retry', 'retry']
+
+[same event_id + payload] round 3: ['applied', 'retry', 'retry', 'retry', 'retry', 'retry', 'retry', 'retry']
+
+[same event_id + payload] round 4: ['applied', 'retry', 'retry', 'retry', 'retry', 'retry', 'retry', 'retry']
+PASSED
+tests/test_concurrency.py::test_concurrent_same_revision_new_ids_one_applied_rest_duplicate 
+[same revision, new event_ids] ['applied', 'duplicate_revision', 'duplicate_revision', 'duplicate_revision', 'duplicate_revision', 'duplicate_revision', 'duplicate_revision', 'duplicate_revision']
+PASSED
+tests/test_concurrency.py::test_concurrent_conflicting_revisions_one_wins_rest_409 
+[same revision, different contents] ['409 revision_conflict', '409 revision_conflict', '409 revision_conflict', '409 revision_conflict', '409 revision_conflict', '409 revision_conflict', '409 revision_conflict', 'applied']
+PASSED
+tests/test_concurrency.py::test_company_lock_blocks_second_writer_until_commit 
+[lock] writer blocked while company row locked: True
+[lock] birch write during alder lock: applied
+[lock] alder writer after release: applied
+PASSED
+tests/test_concurrency.py::test_concurrent_http_requests 
+[http different revisions] {8: 'applied', 1: 'stale', 2: 'stale', 3: 'stale', 6: 'stale', 4: 'stale', 7: 'stale', 5: 'stale'}
+[http same event] ['applied', 'retry', 'retry', 'retry', 'retry', 'retry', 'retry', 'retry']
+PASSED
+
+====================== 6 passed, 104 deselected in 2.95s ======================
