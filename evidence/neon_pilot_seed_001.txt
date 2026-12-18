@@ -1,0 +1,16 @@
+### Neon pilot (project procuresync-pilot, branch main): schema 001 + fixture via ingestion service
+== migration status before
+   pending  001_initial_schema.sql
+   pending  002_events_document_index.sql
+== data fingerprint before
+   events               rows=0    md5=absent
+   document_revisions   rows=0    md5=absent
+   current_documents    rows=0    md5=absent
+applied migration 001_initial_schema.sql
+== newly applied: ['001']
+seeded fixture through the ingestion service
+== data fingerprint after
+   events               rows=10   md5=404e66cb2757e6bbcd569310bcf7261a
+   document_revisions   rows=9    md5=ac34531843756f7d01544722c35efaf6
+   current_documents    rows=6    md5=7b40aadfd4248bec340c881214c91d76
+== schema version now 001

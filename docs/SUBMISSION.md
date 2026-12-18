@@ -13,9 +13,9 @@ Form: <https://docs.google.com/forms/d/e/1FAIpQLScb1qaOyjQR2LQb_pUWWB_Ny8r4oyzNG
 | 4 | Setup + replay commands | README §7, §10, §17 | ✅ |
 | 5 | GitHub Actions evidence | https://github.com/devwithgroot/procuresync/actions/runs/50226042652 · `evidence/ci_github_run.txt` | ✅ |
 | 6 | Tests + concurrency evidence | `evidence/full_test_suite_output.txt`, `evidence/concurrency_test_output.txt` | ✅ (local) |
-| 7 | Render URL | _https://…onrender.com_ (share tokens privately, never in the form if it is public) | |
-| 8 | Neon deployment + smoke evidence | `evidence/smoke_render.txt`, `evidence/replay_render.txt` | |
-| 9 | Migration rehearsal evidence | `evidence/migration_rehearsal_local.txt`, `evidence/migration_rehearsal_neon_branch.txt` | local ✅ |
+| 7 | Render URL | https://procuresync.onrender.com (`GET /ready` needs no token; share reader/feed tokens privately) | ✅ |
+| 8 | Neon deployment + smoke evidence | `evidence/render_deployment.txt`, `evidence/render_replay_fresh.txt`, `evidence/render_smoke_fresh.txt`, `evidence/render_fresh_db_state.txt`, `evidence/render_replay.txt`, `evidence/render_smoke.txt` | ✅ |
+| 9 | Migration rehearsal evidence | `evidence/neon_pilot_seed_001.txt`, `evidence/neon_migration_rehearsal_branch.txt`, `evidence/neon_pilot_migration_002.txt`, `evidence/migration_rehearsal_local.txt` | ✅ |
 | 10 | Operations note | `docs/OPERATIONS.md` | ✅ |
 | 11 | Demo + AI disclosure | below | outline ✅ |
 

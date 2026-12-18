@@ -11,7 +11,7 @@ Test file abbreviations: `U` = tests/test_unit.py, `E` = tests/test_events.py,
 
 | # | Requirement (brief) | Implementation | Test(s) | Evidence | Status |
 | --- | --- | --- | --- | --- | --- |
-| 1.1 | Python, Neon Postgres deployed, versioned SQL migrations | `app/`, `migrations/00N_*.sql`, `app/migrate.py` (`schema_migrations`) | M `test_rerunning_migrations_applies_nothing` | `evidence/migration_rehearsal_local.txt` | Done locally; Neon pending (you) |
+| 1.1 | Python, Neon Postgres deployed, versioned SQL migrations | `app/`, `migrations/00N_*.sql`, `app/migrate.py` (`schema_migrations`) | M `test_rerunning_migrations_applies_nothing` | `evidence/migration_rehearsal_local.txt` | Done (local + Neon) |
 | 1.2 | Runs from clean checkout, deployable from container | `Dockerfile`, `docker-compose.yml`, README §7 | CI `docker` job | `evidence/replay_local_container.txt` | Done |
 | 1.3 | `POST /events`, authenticated feed identity, one event per request | `app/main.py::post_event`, `app/auth.py::require_feed` | A `test_readers_cannot_ingest` | smoke "reader cannot ingest → 403" | Done |
 | 1.4 | Replay `events.jsonl` in order; demo credentials mapped server-side to identity+company | `scripts/replay_fixture.py`, `scripts/generate_tokens.py`, `IDENTITIES` in `app/auth.py` | F `test_fixture_replay_matches_expected_statuses_and_state` | `evidence/replay_local_container.txt` | Done |
@@ -51,8 +51,8 @@ Test file abbreviations: `U` = tests/test_unit.py, `E` = tests/test_events.py,
 | --- | --- | --- | --- | --- |
 | 3.1 | Private repo or archive, pinned deps, migrations, container config, setup + replay commands | repo, `requirements*.txt`, README | GitHub link | Done |
 | 3.2 | Document app vs migration connection, secret supply, stopping a bad release | README §8/§13, DEPLOYMENT.md §2, OPERATIONS.md | docs | Done |
-| 3.3 | Deploy to sandbox backed by Neon; real smoke check reading Neon | `render.yaml`, `scripts/smoke_test.py` | `evidence/smoke_render.txt` | **Pending (you)**: needs Neon + Render accounts |
-| 3.4 | Migration rehearsal on disposable DB / Neon branch | `scripts/migration_rehearsal.py`, M `test_rehearsal_002_preserves_existing_records` | `evidence/migration_rehearsal_local.txt`; Neon branch run pending | Local done; **Neon pending (you)** |
+| 3.3 | Deploy to sandbox backed by Neon; real smoke check reading Neon | `render.yaml`, `scripts/smoke_test.py` | `evidence/render_deployment.txt`, `render_replay_fresh.txt` (12/12), `render_smoke_fresh.txt`, `render_smoke.txt` (13/13), `render_fresh_db_state.txt` | Done: https://procuresync.onrender.com |
+| 3.4 | Migration rehearsal on disposable DB / Neon branch | `scripts/migration_rehearsal.py`, M `test_rehearsal_002_preserves_existing_records` | `evidence/neon_migration_rehearsal_branch.txt` (Neon branch `rehearsal-002`), `neon_pilot_migration_002.txt`, `migration_rehearsal_local.txt` | Done |
 | 3.5 | Direct vs pooled choice; session-state dependence | DEPLOYMENT.md §2, `app/db.py` docstring | docs | Done |
 | 3.6 | CLI examples + offline fallback | README §11, §17 | docs | Done |
 | 3.7 | Tests: withdraw→stale, retries, conflicting revisions, wrong company/role | E, A | `evidence/full_test_suite_output.txt` (110 passed) | Done |

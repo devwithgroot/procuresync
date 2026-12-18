@@ -40,7 +40,8 @@ SCENARIOS = [
 
 
 def token(identity: str) -> str:
-    value = os.environ.get(f"TOKEN_{identity.upper()}")
+    # strip(): a CRLF env file would otherwise leave "\r" in the header
+    value = os.environ.get(f"TOKEN_{identity.upper()}", "").strip()
     if not value:
         raise SystemExit(f"missing TOKEN_{identity.upper()} in environment")
     return value

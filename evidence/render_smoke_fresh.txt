@@ -1,0 +1,14 @@
+[PASS] ready: HTTP 200 {"status":"ready","database":"ok","schema_version":"002"}
+[PASS] no token -> 401: HTTP 401
+[PASS] reader cannot ingest -> 403: HTTP 403
+[PASS] feed cannot ask -> 403: HTTP 403
+[PASS] alder_operations / Kite Bearings: status=answered net_days=30 citations=[terms-02 r1 'Payment terms: net 30 days.']
+[PASS] alder_finance / Kite Bearings: status=conflicting_evidence net_days=None citations=[terms-01 r3 'Payment terms: net 45 days.'; terms-02 r1 'Payment terms: net 30 days.']
+[PASS] birch_operations / Kite Bearings: status=answered net_days=90 citations=[terms-01 r1 'Payment terms: net 90 days.']
+[PASS] birch_finance / Kite Bearings: status=answered net_days=90 citations=[terms-01 r1 'Payment terms: net 90 days.']
+[PASS] alder_operations / Finch Metals: status=insufficient_evidence net_days=None citations=[]
+[PASS] alder_operations / Cedar Components: status=insufficient_evidence net_days=None citations=[]
+[PASS] alder_operations / Wren Plastics: status=insufficient_evidence net_days=None citations=[]
+[PASS] alder_finance / Wren Plastics: status=answered net_days=75 citations=[terms-05 r2 'Payment terms: net 75 days.']
+[PASS] birch_finance / Wren Plastics: status=insufficient_evidence net_days=None citations=[]
+smoke test: ALL PASSED

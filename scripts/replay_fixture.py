@@ -76,7 +76,8 @@ def main() -> int:
         for number, raw in enumerate((ln for ln in lines if ln.strip()), start=1):
             record = json.loads(raw)
             feed, event = record["feed"], record["event"]
-            token = os.environ.get(f"TOKEN_{feed.upper()}")
+            # strip(): a CRLF env file would otherwise leave "\r" in the header
+            token = os.environ.get(f"TOKEN_{feed.upper()}", "").strip()
             if not token:
                 emit(f"missing TOKEN_{feed.upper()} in environment")
                 return 2

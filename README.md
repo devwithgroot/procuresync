@@ -246,6 +246,9 @@ Step-by-step guide: **[docs/DEPLOYMENT.md](docs/DEPLOYMENT.md)**. In short: Neon
 rehearse migrations on a Neon branch → migrate the pilot with the direct URL → Render Docker web
 service using the pooled URL, tokens in Render env vars, health check `/ready` → replay and smoke test.
 
+**Live pilot:** https://procuresync.onrender.com (`/ready` is public; feed/reader tokens are shared privately).
+The actual deployment record and evidence are summarized at the end of DEPLOYMENT.md.
+
 ## 16. Expected results
 
 | Reader | Supplier | Result |

@@ -1,0 +1,16 @@
+Render deployment record (captured 2026-12-18T08:52Z)
+service id: srv-dcif0uou01pc73cm8pl0
+name: procuresync | type: web_service
+url: https://procuresync.onrender.com
+repo: https://github.com/devwithgroot/procuresync | branch: main
+runtime: docker | plan: free | region: ohio
+health check path: /ready | auto deploy: no
+deploy history (newest first):
+   dep-dcif82dbedkc73emaco0 live 88ecbd5 2026-12-18T08:51:40.651455Z
+   dep-dcif7jflot8c73aj8lj0 deactivated 88ecbd5 2026-12-18T08:50:52.317754Z
+   dep-dcif6p5bedkc73em6fa0 deactivated 88ecbd5 2026-12-18T08:48:53.717176Z
+   dep-dcif64jl550s738ok8o0 deactivated 88ecbd5 2026-12-18T08:47:31.542832Z
+   dep-dcif0v8u01pc73cm8s90 canceled 88ecbd5 2026-12-18T08:47:08.909935Z
+environment variable NAMES (values held only in Render): DATABASE_URL, DB_POOL_MAX_SIZE, LOG_LEVEL, MIGRATION_DATABASE_URL, RUN_MIGRATIONS, TOKEN_ALDER_FEED, TOKEN_ALDER_FINANCE, TOKEN_ALDER_OPERATIONS, TOKEN_BIRCH_FEED, TOKEN_BIRCH_FINANCE, TOKEN_BIRCH_OPERATIONS
+Note: deploy dep-dcif0v8u01pc73cm8s90 was canceled - its health-check path had been mangled by Git Bash path conversion; fixed to /ready and redeployed.
+Note: hosted tokens were rotated once after two values were displayed in a local error trace; old values verified to return HTTP 401.

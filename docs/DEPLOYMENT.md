@@ -139,3 +139,47 @@ are already in `evidence/*local*.txt`. State the blocker honestly in the submiss
 ## Rollback
 
 See [OPERATIONS.md](OPERATIONS.md#stop-or-roll-back-a-bad-release-without-losing-new-records).
+
+## Actual deployment record (2026-12-18)
+
+Everything below was done with the Neon CLI (`neonctl` 9.19.3), the Render CLI (2.45.0) and the
+Render REST API. The only manual steps were the browser sign-ins and granting Render's GitHub app access to the repo.
+
+| Item | Value |
+| --- | --- |
+| Neon project | `procuresync-pilot` (`super-firefly-98364003`), free plan, `aws-us-east-2`, Postgres 18 (Neon default; local/CI use 17) |
+| Pilot | branch `main`, database `neondb`. The app uses the **pooled** endpoint, migrations the **direct** one |
+| Rehearsal | branch `rehearsal-002` (`br-damp-haze-bejq8olb`), copied from `main` at schema 001 with fixture data |
+| Fresh replay database | `replay_fresh` on `main`, used only for the clean hosted replay |
+| Render service | `procuresync` (`srv-dcif0uou01pc73cm8pl0`), Docker, free plan, Ohio, health check `/ready`, auto-deploy off |
+| URL | https://procuresync.onrender.com |
+| Deployed commit | `88ecbd5` (CI green: run 50226317296) |
+
+Sequence and evidence:
+
+1. `neon_pilot_seed_001.txt`: pilot migrated to 001; fixture ingested through `ingest_event()` (10 / 9 / 6).
+2. `neon_migration_rehearsal_branch.txt`: 002 rehearsed on the branch; md5 fingerprints identical → PASSED.
+3. `neon_pilot_migration_002.txt`: 002 applied to the pilot; fingerprints identical.
+4. Render service created by CLI; env vars set from the git-ignored `.env.render`; `/ready` → 200, schema 002.
+5. `render_replay.txt` + `render_smoke.txt`: hosted replay against the pilot gives 11 × `retry` + 409
+   (pilot already held the data); smoke 13/13 PASS.
+6. `render_replay_fresh.txt` + `render_smoke_fresh.txt` + `render_fresh_db_state.txt`: Render pointed temporarily at
+   `replay_fresh`. The replay over HTTPS matched all **12 fresh-database statuses**, and Neon then held 10 events /
+   9 revisions / 6 current / 1 withdrawn. Render was then switched back to the pilot and re-smoke-tested.
+7. `render_deployment.txt`: service settings, deploy history and env var **names**.
+
+Incidents worth knowing (both resolved):
+
+* **Git Bash path conversion.** Passing `--health-check-path /ready` from Git Bash on Windows was turned into
+  `C:/Program Files/Git/ready`. The first deploy never passed its health check, and the readiness gate correctly kept
+  it from going live. Fixed with `MSYS_NO_PATHCONV=1`, the path corrected, and a new deploy triggered.
+* **Token rotation.** `.env.render` was written with CRLF line endings. A local shell export kept the `\r`, and an
+  httpx error printed two hosted token values in a local terminal. All six hosted tokens were rotated through the
+  Render API, and the old values were verified to return 401. The scripts now `strip()` token values.
+
+Clean-up when the pilot is over (irreversible; not done automatically):
+
+```bash
+neonctl branches delete rehearsal-002 --project-id super-firefly-98364003
+neonctl databases delete replay_fresh --project-id super-firefly-98364003 --branch main
+```

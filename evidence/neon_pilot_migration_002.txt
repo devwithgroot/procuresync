@@ -1,0 +1,17 @@
+### Neon pilot (procuresync-pilot, branch main): apply migration 002 after successful branch rehearsal
+== migration status before
+   applied  001_initial_schema.sql
+   pending  002_events_document_index.sql
+== data fingerprint before
+   events               rows=10   md5=404e66cb2757e6bbcd569310bcf7261a
+   document_revisions   rows=9    md5=ac34531843756f7d01544722c35efaf6
+   current_documents    rows=6    md5=7b40aadfd4248bec340c881214c91d76
+applied migration 002_events_document_index.sql
+== newly applied: ['002']
+== data fingerprint after
+   events               rows=10   md5=404e66cb2757e6bbcd569310bcf7261a
+   document_revisions   rows=9    md5=ac34531843756f7d01544722c35efaf6
+   current_documents    rows=6    md5=7b40aadfd4248bec340c881214c91d76
+== schema version now 002
+REHEARSAL PASSED: all existing records are unchanged
+exit=0
