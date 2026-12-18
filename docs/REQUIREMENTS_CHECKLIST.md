@@ -49,7 +49,7 @@ Test file abbreviations: `U` = tests/test_unit.py, `E` = tests/test_events.py,
 
 | # | Requirement | Implementation | Evidence | Status |
 | --- | --- | --- | --- | --- |
-| 3.1 | Private repo or archive, pinned deps, migrations, container config, setup + replay commands | repo, `requirements*.txt`, README | GitHub link | Done locally; push pending your approval |
+| 3.1 | Private repo or archive, pinned deps, migrations, container config, setup + replay commands | repo, `requirements*.txt`, README | GitHub link | Done |
 | 3.2 | Document app vs migration connection, secret supply, stopping a bad release | README §8/§13, DEPLOYMENT.md §2, OPERATIONS.md | docs | Done |
 | 3.3 | Deploy to sandbox backed by Neon; real smoke check reading Neon | `render.yaml`, `scripts/smoke_test.py` | `evidence/smoke_render.txt` | **Pending (you)**: needs Neon + Render accounts |
 | 3.4 | Migration rehearsal on disposable DB / Neon branch | `scripts/migration_rehearsal.py`, M `test_rehearsal_002_preserves_existing_records` | `evidence/migration_rehearsal_local.txt`; Neon branch run pending | Local done; **Neon pending (you)** |
@@ -58,7 +58,7 @@ Test file abbreviations: `U` = tests/test_unit.py, `E` = tests/test_events.py,
 | 3.7 | Tests: withdraw→stale, retries, conflicting revisions, wrong company/role | E, A | `evidence/full_test_suite_output.txt` (110 passed) | Done |
 | 3.8 | One concurrent / separate-connection test with actual statuses and final state | C | `evidence/concurrency_test_output.txt` | Done |
 | 3.9 | Operations note (readiness, errors, verify answer, gaps, next priority, decision, test) | `docs/OPERATIONS.md` | | Done |
-| 3.10 | CI | `.github/workflows/ci.yml` | GitHub Actions run | Written; **run pending push** |
+| 3.10 | CI | `.github/workflows/ci.yml` | GitHub Actions run; `evidence/ci_local_run.txt` | Local run passed; GitHub run: see SUBMISSION.md |
 | 3.11 | AI usage disclosure | `docs/SUBMISSION.md` | | Outline done; **your verification pending** |
 
 ## Known gaps

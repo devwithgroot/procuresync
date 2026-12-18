@@ -238,6 +238,8 @@ the **direct** URL.
 
 CI uses its own throwaway Postgres and never touches Neon.
 
+The same steps run locally with `bash scripts/ci_local.sh` (output: `evidence/ci_local_run.txt`).
+
 ## 15. Deployment (Neon + Render)
 
 Step-by-step guide: **[docs/DEPLOYMENT.md](docs/DEPLOYMENT.md)**. In short: Neon project →

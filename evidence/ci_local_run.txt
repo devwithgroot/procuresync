@@ -1,0 +1,189 @@
+
+=== 1. Dependencies (pinned) ===
+ok
+
+=== 2. Lint ===
+All checks passed!
+30 files already formatted
+
+=== 3. PostgreSQL service ===
+ Container procuresync-db-1 Running 
+ Container procuresync-db-1 Waiting 
+ Container procuresync-db-1 Healthy 
+
+=== 4. Migrations ===
+migrations complete; newly applied: none
+applied  001_initial_schema.sql
+applied  002_events_document_index.sql
+
+=== 5. Unit tests ===
+..........................................                               [100%]
+42 passed, 68 deselected in 0.44s
+
+=== 6. Integration tests ===
+..............................................................           [100%]
+62 passed, 48 deselected in 5.98s
+
+=== 7. Real concurrency tests ===
+
+[different revisions] round 0: r1=stale, r2=stale, r3=stale, r4=stale, r5=applied, r6=stale, r7=stale, r8=applied
+   final current revision = 8
+
+[different revisions] round 1: r1=stale, r2=stale, r3=stale, r4=stale, r5=stale, r6=stale, r7=stale, r8=applied
+   final current revision = 8
+
+[different revisions] round 2: r1=stale, r2=applied, r3=stale, r4=stale, r5=applied, r6=applied, r7=applied, r8=applied
+   final current revision = 8
+
+[different revisions] round 3: r1=stale, r2=applied, r3=stale, r4=stale, r5=stale, r6=stale, r7=applied, r8=applied
+   final current revision = 8
+
+[different revisions] round 4: r1=stale, r2=stale, r3=applied, r4=stale, r5=stale, r6=stale, r7=stale, r8=applied
+   final current revision = 8
+.
+[same event_id + payload] round 0: ['applied', 'retry', 'retry', 'retry', 'retry', 'retry', 'retry', 'retry']
+
+[same event_id + payload] round 1: ['applied', 'retry', 'retry', 'retry', 'retry', 'retry', 'retry', 'retry']
+
+[same event_id + payload] round 2: ['applied', 'retry', 'retry', 'retry', 'retry', 'retry', 'retry', 'retry']
+
+[same event_id + payload] round 3: ['applied', 'retry', 'retry', 'retry', 'retry', 'retry', 'retry', 'retry']
+
+[same event_id + payload] round 4: ['applied', 'retry', 'retry', 'retry', 'retry', 'retry', 'retry', 'retry']
+.
+[same revision, new event_ids] ['applied', 'duplicate_revision', 'duplicate_revision', 'duplicate_revision', 'duplicate_revision', 'duplicate_revision', 'duplicate_revision', 'duplicate_revision']
+.
+[same revision, different contents] ['409 revision_conflict', '409 revision_conflict', '409 revision_conflict', '409 revision_conflict', '409 revision_conflict', '409 revision_conflict', '409 revision_conflict', 'applied']
+.
+[lock] writer blocked while company row locked: True
+[lock] birch write during alder lock: applied
+[lock] alder writer after release: applied
+.
+[http different revisions] {1: 'stale', 7: 'stale', 2: 'applied', 5: 'stale', 3: 'stale', 6: 'stale', 4: 'stale', 8: 'applied'}
+[http same event] ['applied', 'retry', 'retry', 'retry', 'retry', 'retry', 'retry', 'retry']
+.
+6 passed, 104 deselected in 2.81s
+
+=== 8. Docker build + end-to-end ===
+sha256:1420d31ed04c4c29662b48692411a1036f86ca465214c5a53831768d911f5f21
+ Container procuresync-app-1 Stopping 
+ Container procuresync-app-1 Stopped 
+ Container procuresync-app-1 Removing 
+ Container procuresync-app-1 Removed 
+ Container procuresync-db-1 Stopping 
+ Container procuresync-db-1 Stopped 
+ Container procuresync-db-1 Removing 
+ Container procuresync-db-1 Removed 
+ Network procuresync_default Removing 
+ Volume procuresync_pgdata Removing 
+ Volume procuresync_pgdata Removed 
+ Network procuresync_default Removed 
+ Image procuresync-app Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 529B done
+#1 DONE 0.0s
+
+#2 [internal] load build definition from Dockerfile
+#2 transferring dockerfile: 492B done
+#2 DONE 0.0s
+
+#3 [internal] load metadata for docker.io/library/python:3.11-slim
+#3 DONE 0.4s
+
+#4 [internal] load .dockerignore
+#4 transferring context: 134B done
+#4 DONE 0.0s
+
+#5 [1/8] FROM docker.io/library/python:3.11-slim@sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34
+#5 resolve docker.io/library/python:3.11-slim@sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34 0.0s done
+#5 DONE 0.0s
+
+#6 [internal] load build context
+#6 transferring context: 593B done
+#6 DONE 0.0s
+
+#7 [2/8] WORKDIR /app
+#7 CACHED
+
+#8 [4/8] RUN pip install -r requirements.txt
+#8 CACHED
+
+#9 [7/8] COPY scripts/start.sh ./scripts/start.sh
+#9 CACHED
+
+#10 [6/8] COPY migrations ./migrations
+#10 CACHED
+
+#11 [3/8] COPY requirements.txt .
+#11 CACHED
+
+#12 [5/8] COPY app ./app
+#12 CACHED
+
+#13 [8/8] RUN useradd --create-home --uid 10001 appuser && chmod +x scripts/start.sh
+#13 CACHED
+
+#14 exporting to image
+#14 exporting layers done
+#14 exporting manifest sha256:49167173194c5044099c65e34390c51169b44bbe4055f368c407b337171b077a done
+#14 exporting config sha256:696dadf54e30dc42ea57269defab358522ea8a186ca40aae112bfbb6d72c47be done
+#14 exporting attestation manifest sha256:2f4f7d76be529c719bdb477405ffb6f4b5e60bdd659e459cef5d5c0cca5e2a34 0.0s done
+#14 exporting manifest list sha256:4cd03b4bdb53a5cae24096d824b12c59b4285f397075ecccc9ff66e7deb4a196 0.0s done
+#14 naming to docker.io/library/procuresync-app:latest
+#14 naming to docker.io/library/procuresync-app:latest done
+#14 unpacking to docker.io/library/procuresync-app:latest done
+#14 DONE 0.1s
+
+#15 resolving provenance for metadata file
+#15 DONE 0.0s
+ Image procuresync-app Built 
+ Volume procuresync_pgdata Creating 
+ Network procuresync_default Creating 
+ Volume procuresync_pgdata Created 
+ Network procuresync_default Created 
+ Container procuresync-db-1 Creating 
+ Container procuresync-db-1 Created 
+ Container procuresync-app-1 Creating 
+ Container procuresync-app-1 Created 
+ Container procuresync-db-1 Starting 
+ Container procuresync-db-1 Started 
+ Container procuresync-db-1 Waiting 
+ Container procuresync-db-1 Healthy 
+ Container procuresync-app-1 Starting 
+ Container procuresync-app-1 Started 
+ Container procuresync-db-1 Waiting 
+ Container procuresync-app-1 Waiting 
+ Container procuresync-db-1 Healthy 
+ Container procuresync-app-1 Healthy 
+replaying events.jsonl against http://localhost:8000
+ #  feed        event_id document  rev  result
+ 1  alder_feed  evt-001  terms-01    1  applied
+ 2  birch_feed  evt-001  terms-01    1  applied
+ 3  alder_feed  evt-002  terms-01    3  applied
+ 4  alder_feed  evt-003  terms-01    2  stale
+ 5  alder_feed  evt-002  terms-01    3  retry
+ 6  alder_feed  evt-004  terms-01    2  duplicate_revision
+ 7  alder_feed  evt-005  terms-02    1  applied
+ 8  alder_feed  evt-006  terms-03    4  applied
+ 9  alder_feed  evt-007  terms-03    3  stale
+10  alder_feed  evt-008  terms-04    1  applied
+11  alder_feed  evt-009  terms-05    2  applied
+12  alder_feed  evt-010  terms-01    2  HTTP 409 (revision_conflict)
+summary: HTTP 409=1, applied=7, duplicate_revision=1, retry=1, stale=2
+CHECK PASSED: all 12 responses match the expected fresh-database results
+[PASS] ready: HTTP 200 {"status":"ready","database":"ok","schema_version":"002"}
+[PASS] no token -> 401: HTTP 401
+[PASS] reader cannot ingest -> 403: HTTP 403
+[PASS] feed cannot ask -> 403: HTTP 403
+[PASS] alder_operations / Kite Bearings: status=answered net_days=30 citations=[terms-02 r1 'Payment terms: net 30 days.']
+[PASS] alder_finance / Kite Bearings: status=conflicting_evidence net_days=None citations=[terms-01 r3 'Payment terms: net 45 days.'; terms-02 r1 'Payment terms: net 30 days.']
+[PASS] birch_operations / Kite Bearings: status=answered net_days=90 citations=[terms-01 r1 'Payment terms: net 90 days.']
+[PASS] birch_finance / Kite Bearings: status=answered net_days=90 citations=[terms-01 r1 'Payment terms: net 90 days.']
+[PASS] alder_operations / Finch Metals: status=insufficient_evidence net_days=None citations=[]
+[PASS] alder_operations / Cedar Components: status=insufficient_evidence net_days=None citations=[]
+[PASS] alder_operations / Wren Plastics: status=insufficient_evidence net_days=None citations=[]
+[PASS] alder_finance / Wren Plastics: status=answered net_days=75 citations=[terms-05 r2 'Payment terms: net 75 days.']
+[PASS] birch_finance / Wren Plastics: status=insufficient_evidence net_days=None citations=[]
+smoke test: ALL PASSED
+
+=== LOCAL CI RUN PASSED ===
