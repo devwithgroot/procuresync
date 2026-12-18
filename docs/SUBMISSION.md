@@ -7,11 +7,11 @@ Form: <https://docs.google.com/forms/d/e/1FAIpQLScb1qaOyjQR2LQb_pUWWB_Ny8r4oyzNG
 
 | # | Deliverable | Where | Status |
 | --- | --- | --- | --- |
-| 1 | Private GitHub repo / archive | _fill in after push_ | |
+| 1 | Private GitHub repo | https://github.com/devwithgroot/procuresync (private, invite reviewers) | ✅ |
 | 2 | Source + pinned deps | `app/`, `requirements*.txt` | ✅ |
 | 3 | Migrations + container config | `migrations/`, `Dockerfile`, `docker-compose.yml`, `render.yaml` | ✅ |
 | 4 | Setup + replay commands | README §7, §10, §17 | ✅ |
-| 5 | GitHub Actions evidence | _link to green run_ | |
+| 5 | GitHub Actions evidence | https://github.com/devwithgroot/procuresync/actions/runs/50226042652 · `evidence/ci_github_run.txt` | ✅ |
 | 6 | Tests + concurrency evidence | `evidence/full_test_suite_output.txt`, `evidence/concurrency_test_output.txt` | ✅ (local) |
 | 7 | Render URL | _https://…onrender.com_ (share tokens privately, never in the form if it is public) | |
 | 8 | Neon deployment + smoke evidence | `evidence/smoke_render.txt`, `evidence/replay_render.txt` | |

@@ -1,0 +1,203 @@
+GitHub Actions run: https://github.com/devwithgroot/procuresync/actions/runs/50226042652 (conclusion: success)
+
+All checks passed!
+tests/test_unit.py::test_extracts_exact_line PASSED                      [  2%]
+tests/test_unit.py::test_handles_crlf_line_endings PASSED                [  4%]
+tests/test_unit.py::test_rejects_invalid_lines[A review was requested 10 days ago. Payment terms will be confirmed later.] PASSED [  7%]
+tests/test_unit.py::test_rejects_invalid_lines[Payment terms: net 0 days.] PASSED [  9%]
+tests/test_unit.py::test_rejects_invalid_lines[Payment terms: net -5 days.] PASSED [ 11%]
+tests/test_unit.py::test_rejects_invalid_lines[Payment terms: net 030 days.] PASSED [ 14%]
+tests/test_unit.py::test_rejects_invalid_lines[Payment terms: net 30 days] PASSED [ 16%]
+tests/test_unit.py::test_rejects_invalid_lines[Payment terms: net thirty days.] PASSED [ 19%]
+tests/test_unit.py::test_rejects_invalid_lines[payment terms: net 30 days.] PASSED [ 21%]
+tests/test_unit.py::test_rejects_invalid_lines[Note - Payment terms: net 30 days.] PASSED [ 23%]
+tests/test_unit.py::test_rejects_invalid_lines[Payment terms: net 30 days. Subject to review.] PASSED [ 26%]
+tests/test_unit.py::test_rejects_invalid_lines[ Payment terms: net 30 days.] PASSED [ 28%]
+tests/test_unit.py::test_rejects_invalid_lines[Payment terms: net 30 days or 60 days.] PASSED [ 30%]
+tests/test_unit.py::test_rejects_invalid_lines[Payment terms: net 3.5 days.] PASSED [ 33%]
+tests/test_unit.py::test_rejects_invalid_lines[] PASSED                  [ 35%]
+tests/test_unit.py::test_multiple_lines_in_one_excerpt_are_all_returned PASSED [ 38%]
+tests/test_unit.py::test_valid_upsert_and_withdraw PASSED                [ 40%]
+tests/test_unit.py::test_invalid_upserts_rejected[mutation0] PASSED      [ 42%]
+tests/test_unit.py::test_invalid_upserts_rejected[mutation1] PASSED      [ 45%]
+tests/test_unit.py::test_invalid_upserts_rejected[mutation2] PASSED      [ 47%]
+tests/test_unit.py::test_invalid_upserts_rejected[mutation3] PASSED      [ 50%]
+tests/test_unit.py::test_invalid_upserts_rejected[mutation4] PASSED      [ 52%]
+tests/test_unit.py::test_invalid_upserts_rejected[mutation5] PASSED      [ 54%]
+tests/test_unit.py::test_invalid_upserts_rejected[mutation6] PASSED      [ 57%]
+tests/test_unit.py::test_invalid_upserts_rejected[mutation7] PASSED      [ 59%]
+tests/test_unit.py::test_invalid_upserts_rejected[mutation8] PASSED      [ 61%]
+tests/test_unit.py::test_invalid_upserts_rejected[mutation9] PASSED      [ 64%]
+tests/test_unit.py::test_invalid_upserts_rejected[mutation10] PASSED     [ 66%]
+tests/test_unit.py::test_invalid_upserts_rejected[mutation11] PASSED     [ 69%]
+tests/test_unit.py::test_invalid_upserts_rejected[mutation12] PASSED     [ 71%]
+tests/test_unit.py::test_invalid_upserts_rejected[mutation13] PASSED     [ 73%]
+tests/test_unit.py::test_upsert_requires_business_fields[supplier] PASSED [ 76%]
+tests/test_unit.py::test_upsert_requires_business_fields[visibility] PASSED [ 78%]
+tests/test_unit.py::test_upsert_requires_business_fields[excerpt] PASSED [ 80%]
+tests/test_unit.py::test_withdraw_must_omit_upsert_fields[extra0] PASSED [ 83%]
+tests/test_unit.py::test_withdraw_must_omit_upsert_fields[extra1] PASSED [ 85%]
+tests/test_unit.py::test_withdraw_must_omit_upsert_fields[extra2] PASSED [ 88%]
+tests/test_unit.py::test_withdraw_must_omit_upsert_fields[extra3] PASSED [ 90%]
+tests/test_unit.py::test_payload_is_exactly_what_was_sent PASSED         [ 92%]
+tests/test_unit.py::test_answer_request_validation PASSED                [ 95%]
+tests/test_unit.py::test_token_map_maps_every_identity PASSED            [ 97%]
+tests/test_unit.py::test_token_map_rejects_missing_or_short_tokens PASSED [100%]
+====================== 42 passed, 68 deselected in 0.38s =======================
+tests/test_answers.py::test_missing_token_is_401 PASSED                  [  1%]
+tests/test_answers.py::test_wrong_token_is_401 PASSED                    [  3%]
+tests/test_answers.py::test_non_bearer_scheme_is_401 PASSED              [  4%]
+tests/test_answers.py::test_unauthenticated_malformed_request_is_401_not_422 PASSED [  6%]
+tests/test_answers.py::test_readers_cannot_ingest[alder_operations] PASSED [  8%]
+tests/test_answers.py::test_readers_cannot_ingest[alder_finance] PASSED  [  9%]
+tests/test_answers.py::test_readers_cannot_ingest[birch_finance] PASSED  [ 11%]
+tests/test_answers.py::test_feed_cannot_ask_questions PASSED             [ 12%]
+tests/test_answers.py::test_literal_question_case_and_whitespace_insensitive[What are the payment terms?] PASSED [ 14%]
+tests/test_answers.py::test_literal_question_case_and_whitespace_insensitive[  WHAT ARE THE PAYMENT TERMS?  ] PASSED [ 16%]
+tests/test_answers.py::test_literal_question_case_and_whitespace_insensitive[what are the payment terms?] PASSED [ 17%]
+tests/test_answers.py::test_unsupported_question_is_rejected[What is the price?] PASSED [ 19%]
+tests/test_answers.py::test_unsupported_question_is_rejected[What are the payment terms] PASSED [ 20%]
+tests/test_answers.py::test_unsupported_question_is_rejected[] PASSED    [ 22%]
+tests/test_answers.py::test_supplier_match_is_trimmed_and_case_insensitive_but_exact PASSED [ 24%]
+tests/test_answers.py::test_answered_with_citation PASSED                [ 25%]
+tests/test_answers.py::test_agreeing_documents_answer_with_all_citations PASSED [ 27%]
+tests/test_answers.py::test_disagreeing_documents_are_conflicting_without_value PASSED [ 29%]
+tests/test_answers.py::test_newer_revision_of_other_document_does_not_overrule PASSED [ 30%]
+tests/test_answers.py::test_newer_revision_replaces_own_document PASSED  [ 32%]
+tests/test_answers.py::test_invalid_payment_lines_give_insufficient_evidence PASSED [ 33%]
+tests/test_answers.py::test_withdrawn_document_contributes_nothing PASSED [ 35%]
+tests/test_answers.py::test_restricted_latest_revision_has_no_fallback_for_operations PASSED [ 37%]
+tests/test_answers.py::test_absent_and_inaccessible_supplier_look_identical PASSED [ 38%]
+tests/test_answers.py::test_other_company_records_are_never_returned PASSED [ 40%]
+tests/test_answers.py::test_ready_reports_schema_version PASSED          [ 41%]
+tests/test_events.py::test_initial_upsert_is_applied PASSED              [ 43%]
+tests/test_events.py::test_higher_revision_replaces_and_older_is_stale PASSED [ 45%]
+tests/test_events.py::test_retry_returns_retry_and_writes_nothing PASSED [ 46%]
+tests/test_events.py::test_retry_ignores_json_key_order PASSED           [ 48%]
+tests/test_events.py::test_retry_of_stale_event_is_still_retry PASSED    [ 50%]
+tests/test_events.py::test_same_event_id_with_changed_contents_is_409 PASSED [ 51%]
+tests/test_events.py::test_new_event_id_same_revision_same_fields_is_duplicate_revision PASSED [ 53%]
+tests/test_events.py::test_new_event_id_same_revision_different_fields_is_409 PASSED [ 54%]
+tests/test_events.py::test_conflict_detected_even_when_revision_is_stale PASSED [ 56%]
+tests/test_events.py::test_withdraw_then_stale_upsert_cannot_restore PASSED [ 58%]
+tests/test_events.py::test_withdraw_of_unknown_document_leaves_tombstone PASSED [ 59%]
+tests/test_events.py::test_higher_upsert_restores_withdrawn_document PASSED [ 61%]
+tests/test_events.py::test_companies_are_isolated_for_identical_ids PASSED [ 62%]
+tests/test_events.py::test_malformed_events_return_422_and_change_nothing[body0] PASSED [ 64%]
+tests/test_events.py::test_malformed_events_return_422_and_change_nothing[body1] PASSED [ 66%]
+tests/test_events.py::test_malformed_events_return_422_and_change_nothing[body2] PASSED [ 67%]
+tests/test_events.py::test_malformed_events_return_422_and_change_nothing[body3] PASSED [ 69%]
+tests/test_events.py::test_malformed_events_return_422_and_change_nothing[body4] PASSED [ 70%]
+tests/test_events.py::test_malformed_events_return_422_and_change_nothing[body5] PASSED [ 72%]
+tests/test_events.py::test_invalid_json_returns_422 PASSED               [ 74%]
+tests/test_events.py::test_validation_errors_do_not_echo_submitted_values PASSED [ 75%]
+tests/test_events.py::test_failure_mid_transaction_rolls_back_and_retry_succeeds PASSED [ 77%]
+tests/test_fixture_replay.py::test_fixture_replay_matches_expected_statuses_and_state PASSED [ 79%]
+tests/test_fixture_replay.py::test_second_replay_is_all_retries_plus_conflict PASSED [ 80%]
+tests/test_fixture_replay.py::test_expected_answers_after_replay[alder_operations-Kite Bearings-answered-30] PASSED [ 82%]
+tests/test_fixture_replay.py::test_expected_answers_after_replay[alder_finance-Kite Bearings-conflicting_evidence-None] PASSED [ 83%]
+tests/test_fixture_replay.py::test_expected_answers_after_replay[birch_operations-Kite Bearings-answered-90] PASSED [ 85%]
+tests/test_fixture_replay.py::test_expected_answers_after_replay[birch_finance-Kite Bearings-answered-90] PASSED [ 87%]
+tests/test_fixture_replay.py::test_expected_answers_after_replay[alder_operations-Finch Metals-insufficient_evidence-None] PASSED [ 88%]
+tests/test_fixture_replay.py::test_expected_answers_after_replay[alder_operations-Cedar Components-insufficient_evidence-None] PASSED [ 90%]
+tests/test_fixture_replay.py::test_expected_answers_after_replay[alder_operations-Wren Plastics-insufficient_evidence-None] PASSED [ 91%]
+tests/test_fixture_replay.py::test_expected_answers_after_replay[alder_finance-Wren Plastics-answered-75] PASSED [ 93%]
+tests/test_fixture_replay.py::test_expected_answers_after_replay[birch_finance-Wren Plastics-insufficient_evidence-None] PASSED [ 95%]
+tests/test_fixture_replay.py::test_alder_finance_conflict_cites_both_documents PASSED [ 96%]
+tests/test_migrations.py::test_rerunning_migrations_applies_nothing PASSED [ 98%]
+tests/test_migrations.py::test_rehearsal_002_preserves_existing_records PASSED [100%]
+====================== 62 passed, 48 deselected in 4.95s =======================
+[different revisions] round 0: r1=stale, r2=stale, r3=stale, r4=stale, r5=stale, r6=applied, r7=applied, r8=applied
+[different revisions] round 1: r1=stale, r2=stale, r3=stale, r4=stale, r5=stale, r6=stale, r7=stale, r8=applied
+[different revisions] round 2: r1=stale, r2=applied, r3=applied, r4=stale, r5=stale, r6=stale, r7=applied, r8=applied
+[different revisions] round 3: r1=stale, r2=stale, r3=stale, r4=applied, r5=stale, r6=stale, r7=stale, r8=applied
+[different revisions] round 4: r1=stale, r2=applied, r3=stale, r4=stale, r5=applied, r6=stale, r7=stale, r8=applied
+PASSED
+[same event_id + payload] round 0: ['applied', 'retry', 'retry', 'retry', 'retry', 'retry', 'retry', 'retry']
+[same event_id + payload] round 1: ['applied', 'retry', 'retry', 'retry', 'retry', 'retry', 'retry', 'retry']
+[same event_id + payload] round 2: ['applied', 'retry', 'retry', 'retry', 'retry', 'retry', 'retry', 'retry']
+[same event_id + payload] round 3: ['applied', 'retry', 'retry', 'retry', 'retry', 'retry', 'retry', 'retry']
+[same event_id + payload] round 4: ['applied', 'retry', 'retry', 'retry', 'retry', 'retry', 'retry', 'retry']
+PASSED
+[same revision, new event_ids] ['applied', 'duplicate_revision', 'duplicate_revision', 'duplicate_revision', 'duplicate_revision', 'duplicate_revision', 'duplicate_revision', 'duplicate_revision']
+PASSED
+[same revision, different contents] ['409 revision_conflict', '409 revision_conflict', '409 revision_conflict', '409 revision_conflict', '409 revision_conflict', '409 revision_conflict', '409 revision_conflict', 'applied']
+PASSED
+[lock] writer blocked while company row locked: True
+[lock] birch write during alder lock: applied
+[lock] alder writer after release: applied
+PASSED
+[http different revisions] {2: 'stale', 1: 'stale', 6: 'applied', 5: 'stale', 7: 'applied', 4: 'stale', 8: 'applied', 3: 'stale'}
+[http same event] ['applied', 'retry', 'retry', 'retry', 'retry', 'retry', 'retry', 'retry']
+PASSED
+====================== 6 passed, 104 deselected in 3.09s =======================
+Container build and end-to-end replay	Replay fixture and smoke test against the container	﻿2026-12-18T04:39:06.0120487Z ##[group]Run pip install httpx==0.29.0
+^[[36;1mpip install httpx==0.29.0^[[0m
+^[[36;1mpython scripts/replay_fixture.py --check^[[0m
+^[[36;1mpython scripts/smoke_test.py^[[0m
+shell: /usr/bin/bash -e {0}
+env:
+  pythonLocation: /opt/hostedtoolcache/Python/3.11.18/x64
+  PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib/pkgconfig
+  Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+  Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+  Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+  LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib
+##[endgroup]
+Collecting httpx==0.29.0
+  Downloading httpx-0.29.0-py3-none-any.whl.metadata (7.1 kB)
+Collecting anyio (from httpx==0.29.0)
+  Downloading anyio-4.16.0-py3-none-any.whl.metadata (4.7 kB)
+Collecting certifi (from httpx==0.29.0)
+  Downloading certifi-2026.11.20-py3-none-any.whl.metadata (2.5 kB)
+Collecting httpcore==1.* (from httpx==0.29.0)
+  Downloading httpcore-1.0.9-py3-none-any.whl.metadata (21 kB)
+Collecting idna (from httpx==0.29.0)
+  Downloading idna-3.22-py3-none-any.whl.metadata (7.2 kB)
+Collecting h11>=0.16 (from httpcore==1.*->httpx==0.29.0)
+  Downloading h11-0.16.0-py3-none-any.whl.metadata (8.3 kB)
+Collecting typing_extensions>=4.16.0 (from anyio->httpx==0.29.0)
+  Downloading typing_extensions-4.16.0-py3-none-any.whl.metadata (3.3 kB)
+Downloading httpx-0.29.0-py3-none-any.whl (73 kB)
+Downloading httpcore-1.0.9-py3-none-any.whl (78 kB)
+Downloading h11-0.16.0-py3-none-any.whl (37 kB)
+Downloading anyio-4.16.0-py3-none-any.whl (134 kB)
+Downloading idna-3.22-py3-none-any.whl (70 kB)
+Downloading typing_extensions-4.16.0-py3-none-any.whl (45 kB)
+Downloading certifi-2026.11.20-py3-none-any.whl (127 kB)
+Installing collected packages: typing_extensions, idna, h11, certifi, httpcore, anyio, httpx
+
+Successfully installed anyio-4.16.0 certifi-2026.11.20 h11-0.16.0 httpcore-1.0.9 httpx-0.29.0 idna-3.22 typing_extensions-4.16.0
+
+[notice] A new release of pip is available: 26.3 -> 26.3.1
+[notice] To update, run: pip install --upgrade pip
+replaying events.jsonl against http://localhost:8000
+ #  feed        event_id document  rev  result
+ 1  alder_feed  evt-001  terms-01    1  applied
+ 2  birch_feed  evt-001  terms-01    1  applied
+ 3  alder_feed  evt-002  terms-01    3  applied
+ 4  alder_feed  evt-003  terms-01    2  stale
+ 5  alder_feed  evt-002  terms-01    3  retry
+ 6  alder_feed  evt-004  terms-01    2  duplicate_revision
+ 7  alder_feed  evt-005  terms-02    1  applied
+ 8  alder_feed  evt-006  terms-03    4  applied
+ 9  alder_feed  evt-007  terms-03    3  stale
+10  alder_feed  evt-008  terms-04    1  applied
+11  alder_feed  evt-009  terms-05    2  applied
+12  alder_feed  evt-010  terms-01    2  HTTP 409 (revision_conflict)
+summary: HTTP 409=1, applied=7, duplicate_revision=1, retry=1, stale=2
+CHECK PASSED: all 12 responses match the expected fresh-database results
+[PASS] ready: HTTP 200 {"status":"ready","database":"ok","schema_version":"002"}
+[PASS] no token -> 401: HTTP 401
+[PASS] reader cannot ingest -> 403: HTTP 403
+[PASS] feed cannot ask -> 403: HTTP 403
+[PASS] alder_operations / Kite Bearings: status=answered net_days=30 citations=[terms-02 r1 'Payment terms: net 30 days.']
+[PASS] alder_finance / Kite Bearings: status=conflicting_evidence net_days=None citations=[terms-01 r3 'Payment terms: net 45 days.'; terms-02 r1 'Payment terms: net 30 days.']
+[PASS] birch_operations / Kite Bearings: status=answered net_days=90 citations=[terms-01 r1 'Payment terms: net 90 days.']
+[PASS] birch_finance / Kite Bearings: status=answered net_days=90 citations=[terms-01 r1 'Payment terms: net 90 days.']
+[PASS] alder_operations / Finch Metals: status=insufficient_evidence net_days=None citations=[]
+[PASS] alder_operations / Cedar Components: status=insufficient_evidence net_days=None citations=[]
+[PASS] alder_operations / Wren Plastics: status=insufficient_evidence net_days=None citations=[]
+[PASS] alder_finance / Wren Plastics: status=answered net_days=75 citations=[terms-05 r2 'Payment terms: net 75 days.']
+[PASS] birch_finance / Wren Plastics: status=insufficient_evidence net_days=None citations=[]
+smoke test: ALL PASSED

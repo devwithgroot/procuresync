@@ -58,7 +58,7 @@ Test file abbreviations: `U` = tests/test_unit.py, `E` = tests/test_events.py,
 | 3.7 | Tests: withdraw→stale, retries, conflicting revisions, wrong company/role | E, A | `evidence/full_test_suite_output.txt` (110 passed) | Done |
 | 3.8 | One concurrent / separate-connection test with actual statuses and final state | C | `evidence/concurrency_test_output.txt` | Done |
 | 3.9 | Operations note (readiness, errors, verify answer, gaps, next priority, decision, test) | `docs/OPERATIONS.md` | | Done |
-| 3.10 | CI | `.github/workflows/ci.yml` | GitHub Actions run; `evidence/ci_local_run.txt` | Local run passed; GitHub run: see SUBMISSION.md |
+| 3.10 | CI | `.github/workflows/ci.yml` | GitHub Actions run; `evidence/ci_local_run.txt` | Done: GitHub run 50226042652 green, local run passed |
 | 3.11 | AI usage disclosure | `docs/SUBMISSION.md` | | Outline done; **your verification pending** |
 
 ## Known gaps
